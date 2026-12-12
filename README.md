@@ -40,3 +40,7 @@ The menu is rebuilt from the file every time it opens, so outside edits appear i
 ## Alfred workflow
 
 `dist/markDrop.alfredworkflow` (built by `build.sh` via `alfred/build_workflow.py`). Keyword `bm` searches title, site, note and folder; `bma` searches the archive. ⏎ opens, ⌘⏎ copies the URL, ⌥⏎ copies a Markdown link. It runs `markDrop.app/Contents/MacOS/markDrop --alfred [archive]`, which prints Script Filter JSON from the file chosen in the app, so the workflow has no settings. Needs markDrop 0.1.2+ (older builds have no `--alfred` and would launch the app; the script checks the version first).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
