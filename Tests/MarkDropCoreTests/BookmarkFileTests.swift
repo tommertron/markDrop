@@ -134,6 +134,23 @@ final class BookmarkFileTests: XCTestCase {
         XCTAssertNil(store.loadArchive().all.first { $0.title == "Looker" })
     }
 
+    func testRecent() {
+        let text = """
+        ## A
+        - [Old](https://o.example) · 2026-12-05
+        - [Edge](https://e.example) · 2026-12-06
+        - [Mid](https://m.example) · 2026-12-10
+        - [Undated](https://u.example)
+        ## B
+        - [Today1](https://t1.example) · 2026-12-12
+        - [Today2](https://t2.example) · 2026-12-12
+        """
+        let f = BookmarkFile(text: text)
+        var c = DateComponents(); c.year = 2026; c.month = 12; c.day = 12; c.hour = 12
+        let now = Calendar(identifier: .gregorian).date(from: c)!
+        XCTAssertEqual(f.recent(days: 7, now: now).map(\.title), ["Today1", "Today2", "Mid", "Edge"])
+    }
+
     func testTemplateParses() {
         let f = BookmarkFile(text: BookmarkStore.template)
         XCTAssertEqual(f.all.count, 1)

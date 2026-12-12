@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP_NAME="markDrop"
-VERSION="0.1.0"
+VERSION="0.1.1"
 BUILD_NUMBER="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
 IDENTITY="Developer ID Application: Thomas Robertson (4RQBJ49K9T)"
 # Notarization uses an App Store Connect API key. Put NOTARY_KEY (path to the .p8),

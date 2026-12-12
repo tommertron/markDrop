@@ -66,6 +66,15 @@ public struct BookmarkFile {
 
     public var favourites: [Bookmark] { all.filter(\.favourite) }
 
+    /// Bookmarks added or changed in the last `days` days (today counts), newest first.
+    public func recent(days: Int = 7, now: Date = Date()) -> [Bookmark] {
+        let cutoff = Self.today(now.addingTimeInterval(-Double(days - 1) * 86400))
+        return all.filter { ($0.date ?? "") >= cutoff }
+            .enumerated()
+            .sorted { ($0.element.date!, $1.offset) > ($1.element.date!, $0.offset) } // newest date first, file order within a day
+            .map(\.element)
+    }
+
     // MARK: Parsing
 
     private static let headingRx = try! NSRegularExpression(pattern: #"^(#{1,6})\s+(.+?)\s*#*\s*$"#)

@@ -63,6 +63,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         menu.addItem(.separator())
 
+        // Recent: anything added or changed in the last 7 days
+        let recent = file.recent(days: 7)
+        let recentSub = NSMenu(); recentSub.autoenablesItems = false
+        if recent.isEmpty {
+            recentSub.addItem(disabled("Nothing added or changed in the last 7 days"))
+        } else {
+            for b in recent {
+                let item = bookmarkItem(b, archived: false)
+                if let d = b.date { item.title = "\(d.suffix(5))   \(item.title)" }
+                recentSub.addItem(item)
+            }
+        }
+        menu.addItem(submenuItem("🕐 Recent" + (recent.isEmpty ? "" : " (\(recent.count))"), recentSub))
+        menu.addItem(.separator())
+
         // Folders, then top-level bookmarks
         for folder in file.root.children { menu.addItem(folderItem(folder, archived: false)) }
         for b in file.root.bookmarks { menu.addItem(bookmarkItem(b, archived: false)) }

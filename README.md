@@ -24,7 +24,7 @@ A tiny macOS menu bar app for bookmarks kept in **one plain Markdown file** (e.g
 
 ## Menu
 
-Favourites · folders · top-level links · Add Bookmark… (⌘N, prefills a URL from the clipboard) · Edit in Obsidian (⌘E) · 🕸 Stale (undated or older than 12 months) · 🗄 Archive (with Restore) · Settings (file location, Open at Login, updates).
+Favourites · 🕐 Recent (added or changed in the last 7 days, newest first) · folders · top-level links · Add Bookmark… (⌘N, prefills a URL from the clipboard) · Edit in Obsidian (⌘E) · 🕸 Stale (undated or older than 12 months) · 🗄 Archive (with Restore) · Settings (file location, Open at Login, updates).
 
 Each bookmark: click to open; hover for Copy URL, Copy as Markdown, Add/Remove ⭐️, Archive. Favouriting updates the date.
 
