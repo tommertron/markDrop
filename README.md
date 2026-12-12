@@ -33,8 +33,8 @@ The menu is rebuilt from the file every time it opens, so outside edits appear i
 ## Build & release
 
 - `swift test` runs the parser and editor tests (`Sources/MarkDropCore`).
-- `./build.sh` builds universal, signs with Developer ID, notarizes with the ASC API key, and staples `dist/markDrop-<VERSION>.dmg`. Version lives in `build.sh`.
-- From Mr Claude's shell (locked keychain), run it through the GUI-session agent: `launchctl kickstart -k gui/501/com.mrclaude.markdrop-release`, then watch `dist-release.log` for a new `RESULT ok|failed` line.
+- `./build.sh` builds a universal binary, signs it with a Developer ID, notarizes it with an App Store Connect API key, and staples `dist/markDrop-<VERSION>.dmg`. Set the version in `build.sh`. Notarization settings go in a gitignored `release.env` (`NOTARY_KEY`, `NOTARY_KEY_ID`, `NOTARY_ISSUER`). To build for yourself without signing, `swift build -c release` is enough.
+- `scripts/release-agent.sh` runs `build.sh` from a launchd agent in the GUI session, for build machines where the login keychain is locked to the shell.
 - Published (alpha, unlisted) at https://coefficiencies.com/apps/markdrop/ with `latest.json` for the in-app update check.
 
 ## Alfred workflow
