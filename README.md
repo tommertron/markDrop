@@ -36,3 +36,7 @@ The menu is rebuilt from the file every time it opens, so outside edits appear i
 - `./build.sh` builds universal, signs with Developer ID, notarizes with the ASC API key, and staples `dist/markDrop-<VERSION>.dmg`. Version lives in `build.sh`.
 - From Mr Claude's shell (locked keychain), run it through the GUI-session agent: `launchctl kickstart -k gui/501/com.mrclaude.markdrop-release`, then watch `dist-release.log` for a new `RESULT ok|failed` line.
 - Published (alpha, unlisted) at https://coefficiencies.com/apps/markdrop/ with `latest.json` for the in-app update check.
+
+## Alfred workflow
+
+`dist/markDrop.alfredworkflow` (built by `build.sh` via `alfred/build_workflow.py`). Keyword `bm` searches title, site, note and folder; `bma` searches the archive. ⏎ opens, ⌘⏎ copies the URL, ⌥⏎ copies a Markdown link. It runs `markDrop.app/Contents/MacOS/markDrop --alfred [archive]`, which prints Script Filter JSON from the file chosen in the app, so the workflow has no settings. Needs markDrop 0.1.2+ (older builds have no `--alfred` and would launch the app; the script checks the version first).

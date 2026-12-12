@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP_NAME="markDrop"
-VERSION="0.1.1"
+VERSION="0.1.2"
 BUILD_NUMBER="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
 IDENTITY="Developer ID Application: Thomas Robertson (4RQBJ49K9T)"
 # Notarization uses an App Store Connect API key. Put NOTARY_KEY (path to the .p8),
@@ -45,5 +45,8 @@ echo "== notarize =="
 xcrun notarytool submit "$DMG" --key "$NOTARY_KEY" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER" --wait
 xcrun stapler staple "$DMG"
 spctl --assess --type open --context context:primary-signature --verbose "$DMG"
+
+echo "== alfred workflow =="
+/usr/bin/python3 alfred/build_workflow.py "$VERSION"
 
 echo "== done: $DMG =="
